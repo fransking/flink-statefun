@@ -27,6 +27,11 @@ under the License.
     <artifactId>statefun-sdk-go</artifactId>
     <name>statefun-sdk-go</name>
 
+    <properties>
+        <!-- Not published to Maven Central; the Go SDK is distributed as a Go module. -->
+        <statefun.publish.skip>true</statefun.publish.skip>
+    </properties>
+
     <build>
         <plugins>
             <plugin>

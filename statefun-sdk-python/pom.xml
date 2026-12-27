@@ -28,6 +28,11 @@ under the License.
     <artifactId>statefun-sdk-python</artifactId>
     <name>statefun-sdk-python</name>
 
+    <properties>
+        <!-- Not published to Maven Central; the Python SDK is distributed on PyPI. -->
+        <statefun.publish.skip>true</statefun.publish.skip>
+    </properties>
+
     <build>
         <plugins>
             <!-- No need to publish this artifact to Maven -->

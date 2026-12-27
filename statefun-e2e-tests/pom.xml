@@ -31,6 +31,8 @@ under the License.
 
     <properties>
         <testcontainers.version>2.0.5</testcontainers.version>
+        <!-- End-to-end tests are not published to Maven Central; all child modules inherit this. -->
+        <statefun.publish.skip>true</statefun.publish.skip>
     </properties>
 
     <modules>
