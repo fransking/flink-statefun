@@ -92,6 +92,12 @@ under the License.
         <slf4j.version>1.7.36</slf4j.version>
         <log4j2.version>2.26.1</log4j2.version>
         <test.unit.pattern>**/*Test.*</test.unit.pattern>
+        <!--
+            Opt-out switch for Maven Central publishing. Modules that should not be published
+            (e.g. the e2e tests, statefun-flink-datastream, the go/python/js SDKs) override this
+            property to true in their own pom.
+        -->
+        <statefun.publish.skip>false</statefun.publish.skip>
     </properties>
 
     <dependencies>
@@ -171,6 +177,9 @@ under the License.
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-source-plugin</artifactId>
+                        <configuration>
+                            <skipSource>${statefun.publish.skip}</skipSource>
+                        </configuration>
                         <executions>
                             <execution>
                                 <id>attach-sources</id>
@@ -183,6 +192,9 @@ under the License.
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-javadoc-plugin</artifactId>
+                        <configuration>
+                            <skip>${statefun.publish.skip}</skip>
+                        </configuration>
                         <executions>
                             <execution>
                                 <id>attach-docs</id>
@@ -195,6 +207,9 @@ under the License.
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-gpg-plugin</artifactId>
+                        <configuration>
+                            <skip>${statefun.publish.skip}</skip>
+                        </configuration>
                         <executions>
                             <execution>
                                 <id>sign-artifacts</id>
@@ -212,6 +227,11 @@ under the License.
                         <extensions>true</extensions>
                         <configuration>
                             <publishingServerId>central</publishingServerId>
+                            <!--
+                                 Leave a module's artifacts out of the publication altogether.
+                                 Equivalent CLI knob: -DskipPublishing=true
+                             -->
+                            <skipPublishing>${statefun.publish.skip}</skipPublishing>
                         </configuration>
                     </plugin>
                 </plugins>

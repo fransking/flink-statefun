@@ -29,6 +29,11 @@ under the License.
     <artifactId>statefun-sdk-js</artifactId>
     <name>statefun-sdk-js</name>
 
+    <properties>
+        <!-- Not published to Maven Central; the JS SDK is distributed on npm. -->
+        <statefun.publish.skip>true</statefun.publish.skip>
+    </properties>
+
     <build>
         <plugins>
             <plugin>
